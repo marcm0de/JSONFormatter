@@ -162,6 +162,55 @@ export function jsonToCsv(json: string): string {
   }
 }
 
+// --- Flatten JSON ---
+export function flattenJson(json: string): string {
+  try {
+    const parsed = JSON.parse(json);
+    const result: Record<string, unknown> = {};
+
+    function recurse(obj: unknown, prefix: string) {
+      if (obj === null || obj === undefined) {
+        result[prefix] = obj;
+        return;
+      }
+      if (Array.isArray(obj)) {
+        if (obj.length === 0) {
+          result[prefix] = [];
+          return;
+        }
+        for (let i = 0; i < obj.length; i++) {
+          recurse(obj[i], `${prefix}[${i}]`);
+        }
+        return;
+      }
+      if (typeof obj === 'object') {
+        const entries = Object.entries(obj as Record<string, unknown>);
+        if (entries.length === 0) {
+          result[prefix] = {};
+          return;
+        }
+        for (const [key, val] of entries) {
+          const newKey = prefix ? `${prefix}.${key}` : key;
+          recurse(val, newKey);
+        }
+        return;
+      }
+      result[prefix] = obj;
+    }
+
+    recurse(parsed, '');
+    // Format output as aligned key-value pairs
+    const entries = Object.entries(result);
+    if (entries.length === 0) return '{}';
+    const maxKeyLen = Math.max(...entries.map(([k]) => k.length));
+    return entries
+      .map(([k, v]) => `${k.padEnd(maxKeyLen)}  →  ${JSON.stringify(v)}`)
+      .join('\n');
+  } catch {
+    return '// Invalid JSON';
+  }
+}
+
 // --- Validate with line numbers ---
 export function validateJson(input: string): { valid: boolean; error?: string; line?: number } {
   if (!input.trim()) return { valid: true };
