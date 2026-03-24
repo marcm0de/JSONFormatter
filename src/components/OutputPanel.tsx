@@ -1,6 +1,6 @@
 'use client';
 import { useStore } from '@/store/useStore';
-import { syntaxHighlight, generateFullInterface, jsonToCsv, jsonDiff, DiffResult } from '@/lib/jsonUtils';
+import { syntaxHighlight, generateFullInterface, jsonToCsv, jsonDiff, flattenJson, DiffResult } from '@/lib/jsonUtils';
 import TreeView from './TreeView';
 import { Copy, Check } from 'lucide-react';
 import { useState, useMemo } from 'react';
@@ -20,6 +20,8 @@ export default function OutputPanel() {
           return generateFullInterface(input);
         case 'csv':
           return jsonToCsv(input);
+        case 'flatten':
+          return flattenJson(input);
         default:
           return JSON.stringify(parsed, null, 2);
       }

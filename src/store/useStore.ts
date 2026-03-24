@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type Tab = 'format' | 'tree' | 'diff' | 'typescript' | 'csv';
+export type Tab = 'format' | 'tree' | 'diff' | 'typescript' | 'csv' | 'flatten';
 export type Theme = 'dark' | 'light';
 
 interface HistoryEntry {

@@ -8,6 +8,7 @@ const tabs: { id: Tab; label: string }[] = [
   { id: 'diff', label: 'Diff' },
   { id: 'typescript', label: 'TypeScript' },
   { id: 'csv', label: 'CSV' },
+  { id: 'flatten', label: 'Flatten' },
 ];
 
 export default function Header() {
