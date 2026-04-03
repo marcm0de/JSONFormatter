@@ -1,6 +1,7 @@
 'use client';
 import { useStore } from '@/store/useStore';
 import { syntaxHighlight, generateFullInterface, jsonToCsv, jsonDiff, flattenJson, DiffResult } from '@/lib/jsonUtils';
+import { convertJsonStringToYaml } from '@/lib/yamlUtils';
 import TreeView from './TreeView';
 import { Copy, Check } from 'lucide-react';
 import { useState, useMemo } from 'react';
@@ -22,6 +23,8 @@ export default function OutputPanel() {
           return jsonToCsv(input);
         case 'flatten':
           return flattenJson(input);
+        case 'yaml':
+          return convertJsonStringToYaml(input);
         default:
           return JSON.stringify(parsed, null, 2);
       }
