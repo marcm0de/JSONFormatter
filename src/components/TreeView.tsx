@@ -1,7 +1,7 @@
 'use client';
 import { useStore } from '@/store/useStore';
 import { useState, useMemo, useCallback } from 'react';
-import { ChevronRight, ChevronDown, Search, ChevronsDown, ChevronsUp, Copy, Check } from 'lucide-react';
+import { ChevronRight, Search, ChevronsDown, ChevronsUp, Copy, Check } from 'lucide-react';
 
 const typeColors: Record<string, string> = {
   string: 'text-cyan-300',
@@ -106,7 +106,7 @@ function TreeNode({
         className="flex items-center gap-1 py-0.5 hover:bg-gray-700/30 rounded px-1 cursor-pointer group"
         onClick={() => setLocalExpanded(!localExpanded)}
       >
-        {expanded ? <ChevronDown className="w-3.5 h-3.5 text-gray-500" /> : <ChevronRight className="w-3.5 h-3.5 text-gray-500" />}
+        <ChevronRight className={`w-3.5 h-3.5 text-gray-500 transition-transform duration-200 ease-out ${expanded ? 'rotate-90' : 'rotate-0'}`} />
         <span className="text-cyan-400 text-xs" onClick={(e) => { e.stopPropagation(); handleClick(); }}>
           {typeof name === 'string' ? `"${name}"` : name}:
         </span>
@@ -118,20 +118,25 @@ function TreeNode({
         )}
         <span className="text-[10px] text-gray-600 opacity-0 group-hover:opacity-100 ml-1">{typeBadges[type]}</span>
       </div>
-      {expanded && (
-        <div className="ml-4 border-l border-gray-700/50">
-          {entries.map((entry) => (
-            <TreeNode
-              key={String(entry.key)}
-              name={entry.key}
-              value={entry.value}
-              path={[...path, entry.key]}
-              filter={filter}
-              defaultExpanded={defaultExpanded}
-            />
-          ))}
-        </div>
-      )}
+      <div
+        className="ml-4 border-l border-gray-700/50 overflow-hidden transition-all duration-200 ease-out"
+        style={{
+          maxHeight: expanded ? `${entries.length * 200}px` : '0px',
+          opacity: expanded ? 1 : 0,
+          transform: expanded ? 'translateY(0)' : 'translateY(-4px)',
+        }}
+      >
+        {entries.map((entry) => (
+          <TreeNode
+            key={String(entry.key)}
+            name={entry.key}
+            value={entry.value}
+            path={[...path, entry.key]}
+            filter={filter}
+            defaultExpanded={defaultExpanded}
+          />
+        ))}
+      </div>
     </div>
   );
 }

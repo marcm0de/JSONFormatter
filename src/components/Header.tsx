@@ -1,15 +1,16 @@
 'use client';
 import { useStore, Tab } from '@/store/useStore';
-import { Sun, Moon, Braces } from 'lucide-react';
+import { Sun, Moon, Braces, Code, GitCompare, FileText, Table, Layers, FileCode, TreePine } from 'lucide-react';
+import { type LucideIcon } from 'lucide-react';
 
-const tabs: { id: Tab; label: string }[] = [
-  { id: 'format', label: 'Format' },
-  { id: 'tree', label: 'Tree' },
-  { id: 'diff', label: 'Diff' },
-  { id: 'typescript', label: 'TypeScript' },
-  { id: 'csv', label: 'CSV' },
-  { id: 'flatten', label: 'Flatten' },
-  { id: 'yaml', label: 'YAML' },
+const tabs: { id: Tab; label: string; icon: LucideIcon }[] = [
+  { id: 'format', label: 'Format', icon: Braces },
+  { id: 'tree', label: 'Tree', icon: TreePine },
+  { id: 'diff', label: 'Diff', icon: GitCompare },
+  { id: 'typescript', label: 'TypeScript', icon: Code },
+  { id: 'csv', label: 'CSV', icon: Table },
+  { id: 'flatten', label: 'Flatten', icon: Layers },
+  { id: 'yaml', label: 'YAML', icon: FileCode },
 ];
 
 export default function Header() {
@@ -22,19 +23,24 @@ export default function Header() {
         <h1 className="text-lg font-bold tracking-tight">JSONFormatter</h1>
       </div>
       <nav className="flex items-center gap-1">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-              tab === t.id
-                ? 'bg-cyan-500/20 text-cyan-400'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700/50'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+        {tabs.map((t) => {
+          const Icon = t.icon;
+          const isActive = tab === t.id;
+          return (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 ${
+                isActive
+                  ? 'bg-cyan-500/20 text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.15)]'
+                  : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700/50'
+              }`}
+            >
+              <Icon className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`} />
+              <span>{t.label}</span>
+            </button>
+          );
+        })}
       </nav>
       <button
         onClick={toggleTheme}
